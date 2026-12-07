@@ -4,23 +4,29 @@
 #
 # The package installs the prebuilt macOS archives of the release, pinned to
 # the SHA256 of the file each one names. The URLs and the digests below are
-# the ones of the 0.3.2 release, and the tap is a distribution point, not a
+# the ones of the release, and the tap is a distribution point, not a
 # second source of truth: the canonical file is this one, in the repository of
 # the project.
+#
+# This file is written by `scripts/release/formula.py`, and not by hand: the
+# digests are the ones of the `SHA256SUMS` of the release.
 class Ahk < Formula
   desc "An AutoHotkey interpreter written in Rust, with a desktop backend for driving a Linux machine"
   homepage "https://github.com/danalec/ahk"
   license "Apache-2.0"
-  version "0.3.2"
+  version "0.8.0"
+
+  depends_on :macos
+  required_macos_version "11.0"
 
   on_arm do
-    url "https://github.com/danalec/ahk/releases/download/v0.3.2/ahk-v0.3.2-aarch64-macos.tar.gz"
-    sha256 "bbcc93c98d386bb0519c0293f9b4c8dc739d9be716c3c4bdc74db35326133a7f"
+    url "https://github.com/danalec/ahk/releases/download/v0.8.0/ahk-v0.8.0-aarch64-macos.tar.gz"
+    sha256 "c84cb9d9a2540139885b0a43ad7882357b9d02f8f6d7af8ceb7fb759b3661bf3"
   end
 
   on_intel do
-    url "https://github.com/danalec/ahk/releases/download/v0.3.2/ahk-v0.3.2-x86_64-macos.tar.gz"
-    sha256 "d5272fd0c47692d6dd6804bda021adf1e1750854a760eba75526216f036ab013"
+    url "https://github.com/danalec/ahk/releases/download/v0.8.0/ahk-v0.8.0-x86_64-macos.tar.gz"
+    sha256 "64057971caae6cdcc0b6b55eeb8b43329790609dc07e7c04e496c3992e15486a"
   end
 
   def install
@@ -30,6 +36,10 @@ class Ahk < Formula
   end
 
   test do
-    assert_match "hello from homebrew", shell_output("#{bin}/ahk <<< 'Msg \"hello from homebrew\"'")
+    # The script goes in by the standard input, the way the runner of the
+    # tree reads it: the herestring is a bashism, and the shell of the
+    # formula is not always a bash.
+    assert_match "hello from homebrew",
+                 shell_output("printf 'Msg \"hello from homebrew\"' | #{bin}/ahk")
   end
 end
