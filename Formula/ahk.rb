@@ -14,19 +14,19 @@ class Ahk < Formula
   desc "An AutoHotkey interpreter written in Rust, with a desktop backend for driving a Linux machine"
   homepage "https://github.com/danalec/ahk"
   license "Apache-2.0"
-  version "0.9.13"
+  version "0.9.14"
 
   depends_on :macos
   depends_on macos: :big_sur
 
   on_arm do
-    url "https://github.com/danalec/ahk/releases/download/v0.9.13/ahk-v0.9.13-aarch64-macos.tar.gz"
-    sha256 "79d4472eede8aa12823d36b521ff86e4602048b376973cd12e4e53eda3b95307"
+    url "https://github.com/danalec/ahk/releases/download/v0.9.14/ahk-v0.9.14-aarch64-macos.tar.gz"
+    sha256 "c7e1a900d012972eec01e066be4bd8390df3cdce027f42c1c2a8c2a6779b1fe6"
   end
 
   on_intel do
-    url "https://github.com/danalec/ahk/releases/download/v0.9.13/ahk-v0.9.13-x86_64-macos.tar.gz"
-    sha256 "591e67505a98013c5dfde2c0d1019963e5f4ae3fa2958195dd106fa7f31d01d6"
+    url "https://github.com/danalec/ahk/releases/download/v0.9.14/ahk-v0.9.14-x86_64-macos.tar.gz"
+    sha256 "95098944fcebeac4df6aa4cc6435afeac31f9818deda04faee38a355cc2bf7ee"
   end
 
   def install
