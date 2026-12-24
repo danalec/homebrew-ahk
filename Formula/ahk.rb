@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: AGPL-3.0-only
 #
 # The Homebrew formula for ahk.
 #
@@ -13,20 +13,20 @@
 class Ahk < Formula
   desc "An AutoHotkey interpreter written in Rust, with a desktop backend for driving a Linux machine"
   homepage "https://github.com/danalec/ahk"
-  license "Apache-2.0"
-  version "0.9.15"
+  license "AGPL-3.0-only"
+  version "0.9.16"
 
   depends_on :macos
   depends_on macos: :big_sur
 
   on_arm do
-    url "https://github.com/danalec/ahk/releases/download/v0.9.15/ahk-v0.9.15-aarch64-macos.tar.gz"
-    sha256 "a940d93091d08c3acce20d5b841f4b5d443d24513e0adfc74dbe492e01f808a3"
+    url "https://github.com/danalec/ahk/releases/download/v0.9.16/ahk-v0.9.16-aarch64-macos.tar.gz"
+    sha256 "464b8723d91de7476e77f14901dc4ebede17fd3d4d5b7562f4d5036dd6611ccc"
   end
 
   on_intel do
-    url "https://github.com/danalec/ahk/releases/download/v0.9.15/ahk-v0.9.15-x86_64-macos.tar.gz"
-    sha256 "74e2ce5dd1dda5a0db2ee3b35e3d4b4e5954f85a110cf9940dcd868a45ad0f3c"
+    url "https://github.com/danalec/ahk/releases/download/v0.9.16/ahk-v0.9.16-x86_64-macos.tar.gz"
+    sha256 "37f03d40e80e5424158e2484f095c8c5e7bf39580fc3f04eb6b7d40567f1383f"
   end
 
   def install
@@ -35,6 +35,7 @@ class Ahk < Formula
     bin.install_symlink libexec/"ahk"
     doc.install "README.md"
     prefix.install "LICENSE" if (buildpath/"LICENSE").exist?
+    prefix.install "LICENSE-COMMERCIAL" if (buildpath/"LICENSE-COMMERCIAL").exist?
   end
 
   test do
